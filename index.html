@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RVA: Data-Driven Launch Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- 
+    Narrative & Structure Plan:
+    1.  Header: "Rwanda Virtual Adventures (RVA): A Data-Driven Launch Strategy".
+    2.  Sticky Nav: Links to key sections.
+    3.  Section 1 (id="opportunity"): The Macro Opportunity (RDB Data). Hook with big numbers (9.8% of GDP, $647M revenue, $84.8M MICE). Use Donut chart for composition.
+    4.  Section 2 (id="challenge"): The Core Challenge: Rwanda's Digital Divide (NISR Data). Contrast Urban vs. Rural internet and literacy (Bar charts) and show smartphone penetration (Donut).
+    5.  Section 3 (id="landscape"): The Market Landscape (ISP & Education Data). Show 4G readiness vs. affordability barrier (Stat cards) and high demand from schools (List card).
+    6.  Section 4 (id="strategy"): The 4-Point Strategic Solution (Recommendations). Visualize the plan (Product, Price, Place, Promotion) in a 2x2 grid.
+    7.  Footer: Key takeaway.
+    -->
+    
+    <!-- 
+    Visualization Selection Plan:
+    1.  Data: Tourism 9.8% of GDP, $647M Revenue, $84.8M MICE (S1)
+        Goal: Inform
+        Viz: Single Big Number Cards
+        Method: Styled HTML/Tailwind. (NO SVG)
+    2.  Data: Tourism Revenue Segments (MICE vs. Other) (S1)
+        Goal: Compare (Composition)
+        Viz: Donut Chart
+        Method: Chart.js (Canvas). (NO SVG)
+    3.  Data: Urban (57%) vs. Rural (19%) Internet Use (S2)
+        Goal: Compare
+        Viz: Bar Chart
+        Method: Chart.js (Canvas). (NO SVG)
+    4.  Data: Smartphone Ownership (36.2% of households) (S2)
+        Goal: Inform (Proportion)
+        Viz: Donut Chart
+        Method: Chart.js (Canvas). (NO SVG)
+    5.  Data: Urban (27.5%) vs. Rural (6.6%) Computer Literacy (S2)
+        Goal: Compare
+        Viz: Bar Chart
+        Method: Chart.js (Canvas). (NO SVG)
+    6.  Data: 4G (99%) vs. Affordability (60% income) (S3)
+        Goal: Inform (Contrast)
+        Viz: Two "Big Number" Stat Cards
+        Method: Styled HTML/Tailwind. (NO SVG)
+    7.  Data: School Demand (Pain Points: Cost, Logistics) (S3)
+        Goal: Organize (List)
+        Viz: Styled List Card
+        Method: Styled HTML/Tailwind (<ul>). (NO SVG)
+    8.  Data: 4-Point Strategic Plan (S4)
+        Goal: Organize (Grouping)
+        Viz: 2x2 Grid of Cards
+        Method: Structured HTML/Tailwind with large numbers to show flow. (NO SVG, NO MERMAID JS)
+    -->
+
+    <!-- 
+    Confirmation:
+    -   Mermaid JS was NOT used.
+    -   SVG was NOT used. All visualizations are either Chart.js (Canvas) or pure HTML/Tailwind.
+    -->
+
+    <!-- 
+    Color Palette Selection: Brilliant Blues (#004AAD, #0079F2, #41A6FF, #8BCBFF, #D1EFFF)
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            color: #004AAD;
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            background-color: #D1EFFF;
+        }
+        .nav-link.active {
+            background-color: #004AAD;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <header class="bg-white p-6 shadow-md text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD]">Rwanda Virtual Adventures</h1>
+        <p class="text-xl md:text-2xl font-light text-gray-700 mt-2">A Data-Driven Launch Strategy</p>
+    </header>
+
+    <nav class="sticky top-0 bg-white shadow-md z-50 p-4">
+        <div class="max-w-6xl mx-auto flex justify-center items-center space-x-2 md:space-x-4">
+            <a href="#opportunity" class="nav-link text-xs md:text-base">Opportunity</a>
+            <a href="#challenge" class="nav-link text-xs md:text-base">Challenge</a>
+            <a href="#landscape" class="nav-link text-xs md:text-base">Landscape</a>
+            <a href="#strategy" class="nav-link text-xs md:text-base">Strategy</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <section id="opportunity" class="my-12">
+            <h2 class="text-3xl font-bold text-[#004AAD] text-center">1. The Macro Opportunity</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center mt-4 mb-8">
+                Rwanda's tourism sector is a powerful economic engine, presenting a high-value market. RVA's digital model aligns perfectly with the national strategy of innovation and sustainable, high-value tourism promotion.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="stat-card text-center">
+                    <span class="text-6xl font-extrabold text-[#0079F2]">9.8%</span>
+                    <p class="text-xl font-semibold text-gray-800 mt-2">Contribution to GDP</p>
+                    <p class="text-gray-600">(RWF 1.9 Trillion in 2024)</p>
+                </div>
+                <div class="stat-card text-center">
+                    <span class="text-6xl font-extrabold text-[#0079F2]">$647M</span>
+                    <p class="text-xl font-semibold text-gray-800 mt-2">Total Tourism Revenue</p>
+                    <p class="text-gray-600">(2024)</p>
+                </div>
+                <div class="stat-card text-center">
+                    <span class="text-6xl font-extrabold text-[#0079F2]">$84.8M</span>
+                    <p class="text-xl font-semibold text-gray-800 mt-2">MICE Revenue</p>
+                    <p class="text-gray-600">(A Key Growth Segment)</p>
+                </div>
+            </div>
+
+            <div class="stat-card md:col-span-3">
+                <h3 class="text-2xl font-bold text-[#004AAD] text-center">Tourism Revenue Composition</h3>
+                <p class="text-center text-gray-600 mb-4">MICE revenue is a significant and growing portion of Rwanda's $647M tourism sector, highlighting a prime B2B market for RVA's promotional packages.</p>
+                <div class="chart-container h-80 max-h-80 md:h-96 md:max-h-96 max-w-md">
+                    <canvas id="revenueDonutChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenge" class="my-12">
+            <h2 class="text-3xl font-bold text-[#004AAD] text-center">2. The Core Challenge: The Digital Divide</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center mt-4 mb-8">
+                While the opportunity is large, the local B2C market is severely constrained. NISR data reveals a stark digital divide between urban and rural areas, affecting internet access, device ownership, and digital literacy.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="stat-card">
+                    <h3 class="text-2xl font-bold text-[#004AAD] text-center">Internet Penetration</h3>
+                    <p class="text-center text-gray-600 mb-4">Access is heavily skewed towards urban centers, limiting the reach of any digital product.</p>
+                    <div class="chart-container">
+                        <canvas id="internetBarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3 class="text-2xl font-bold text-[#004AAD] text-center">Smartphone Ownership</h3>
+                    <p class="text-center text-gray-600 mb-4">Only 36.2% of households own a smartphone, making mobile-first access a critical barrier.</p>
+                    <div class="chart-container h-80 max-h-80 max-w-xs">
+                        <canvas id="smartphoneDonutChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="stat-card md:col-span-2">
+                    <h3 class="text-2xl font-bold text-[#004AAD] text-center">Computer Literacy (Age 15+)</h3>
+                    <p class="text-center text-gray-600 mb-4">Even with access, low computer literacy (especially in rural areas) presents a skills barrier for complex virtual experiences.</p>
+                    <div class="chart-container max-w-xl">
+                        <canvas id="literacyBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="landscape" class="my-12">
+            <h2 class="text-3xl font-bold text-[#004AAD] text-center">3. The Market Landscape</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center mt-4 mb-8">
+                The technical infrastructure (4G) is ready, but affordability is the main hurdle. This is offset by clear, high-intent demand from the education sector, which sees VR as a solution to its own logistical challenges.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="stat-card text-center bg-green-50 border-l-4 border-green-500">
+                    <span class="text-6xl font-extrabold text-green-700">99%</span>
+                    <p class="text-xl font-semibold text-gray-800 mt-2">4G Population Coverage</p>
+                    <p class="text-gray-600">The infrastructure is ready for mobile-first content delivery.</p>
+                </div>
+                <div class="stat-card text-center bg-red-50 border-l-4 border-red-500">
+                    <span class="text-6xl font-extrabold text-red-700">~60%</span>
+                    <p class="text-xl font-semibold text-gray-800 mt-2">Income Barrier</p>
+                    <p class="text-gray-600">Data & phone costs can consume ~60% of monthly income for low-earners.</p>
+                </div>
+
+                <div class="stat-card md:col-span-2">
+                    <h3 class="text-2xl font-bold text-[#004AAD]">High Demand from Education Sector</h3>
+                    <p class="text-gray-600 mb-4">Schools face major pain points that RVA can solve, creating a strong B2G/B2E (Business-to-Education) market.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-lg">
+                            <span class="text-green-500 font-bold mr-2 text-2xl">&#10003;</span>
+                            Solves high <span class="font-semibold mx-1">Cost</span> of physical field trips.
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-green-500 font-bold mr-2 text-2xl">&#10003;</span>
+                            Overcomes <span class="font-semibold mx-1">Logistical</span> challenges of transport.
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-green-500 font-bold mr-2 text-2xl">&#10003;</span>
+                            Bridges <span class="font-semibold mx-1">Distance</span> to remote natural parks.
+                        </li>
+                        <li class="flex items-center text-lg">
+                            <span class="text-green-500 font-bold mr-2 text-2xl">&#10003;</span>
+                            Aligns with <span class="font-semibold mx-1">Curriculum</span> (History, Biology, Geography).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="my-12">
+            <h2 class="text-3xl font-bold text-[#004AAD] text-center">4. The Data-Driven Strategic Solution</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto text-center mt-4 mb-8">
+                The findings show a mass-market B2C model is unviable. Success requires a pivot to a B2B/B2G-first model. Our recommendation is a 4-point strategy addressing these specific market realities.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="stat-card relative">
+                    <span class="absolute top-4 right-6 text-8xl font-extrabold text-gray-100 z-0">1</span>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-[#004AAD] mb-2">PRODUCT: Tiered Platform</h3>
+                        <p class="text-gray-600"><strong class="text-gray-900">Premium (B2B):</strong> High-fidelity VR for international agencies & MICE.</p>
+                        <p class="text-gray-600"><strong class="text-gray-900">Lite (B2G):</strong> Low-bandwidth, mobile-first app for local schools.</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card relative">
+                    <span class="absolute top-4 right-6 text-8xl font-extrabold text-gray-100 z-0">2</span>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-[#004AAD] mb-2">PRICE: Subsidized Access</h3>
+                        <p class="text-gray-600"><strong class="text-gray-900">Critical Priority:</strong> Secure ISP (MTN/Airtel) partnerships.</p>
+                        <p class="text-gray-600">Create "RVA Education Bundles" (zero-rated or subsidized) to remove the data cost barrier for students.</p>
+                    </div>
+                </div>
+
+                <div class="stat-card relative">
+                    <span class="absolute top-4 right-6 text-8xl font-extrabold text-gray-100 z-0">3</span>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-[#004AAD] mb-2">PLACE: B2G/B2B Focus</h3>
+                        <p class="text-gray-600"><strong class="text-gray-900">Local Channel:</strong> Direct sales to Ministry of Education (MINEDUC) & Rwanda Basic Education Board (REB).</p>
+                        <p class="text-gray-600"><strong class="text-gray-900">Global Channel:</strong> Co-market with RDB to international tour operators.</p>
+                    </div>
+                </div>
+
+                <div class="stat-card relative">
+                    <span class="absolute top-4 right-6 text-8xl font-extrabold text-gray-100 z-0">4</span>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold text-[#004AAD] mb-2">PROMOTION: Dual Targeting</h3>
+                        <p class="text-gray-600"><strong class="text-gray-900">Local (B2G):</strong> "Affordable, accessible virtual field trips for your school."</p>
+                        <p class="text-gray-600"><strong class="text-gray-900">Global (B2B):</strong> "A sustainable, high-value digital preview of Rwanda."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 bg-white mt-12 border-t">
+        <p class="text-lg font-bold text-[#004AAD]">RVA is a highly viable venture.</p>
+        <p class="text-gray-700">Success depends on pivoting from a B2C model to a strategic B2B/B2G-first approach.</p>
+        <p class="text-sm text-gray-500 mt-4">Group 7 | Principles of Marketing | November 2025</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            Chart.defaults.font.family = "'Inter', 'sans-serif'";
+            Chart.defaults.font.weight = '600';
+            Chart.defaults.color = '#374151';
+
+            const tooltipCallback = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            };
+            
+            const wrapLabels = (label) => {
+                const maxLength = 16;
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+
+            const revenueData = {
+                labels: ['MICE Revenue ($84.8M)', 'Other Tourism Revenue ($562.2M)'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [84.8, 562.2],
+                    backgroundColor: [
+                        '#0079F2',
+                        '#8BCBFF'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            };
+
+            new Chart(document.getElementById('revenueDonutChart'), {
+                type: 'doughnut',
+                data: revenueData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: tooltipCallback
+                        }
+                    }
+                }
+            });
+
+            const internetData = {
+                labels: ['Urban Internet Penetration', 'Rural Internet Penetration'].map(wrapLabels),
+                datasets: [{
+                    label: 'Internet Penetration (%)',
+                    data: [57, 19],
+                    backgroundColor: [
+                        '#0079F2',
+                        '#8BCBFF'
+                    ],
+                    borderRadius: 4
+                }]
+            };
+
+            new Chart(document.getElementById('internetBarChart'), {
+                type: 'bar',
+                data: internetData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: tooltipCallback
+                        }
+                    }
+                }
+            });
+            
+            const smartphoneData = {
+                labels: ['Own Smartphone (36.2%)', 'Do Not Own (63.8%)'],
+                datasets: [{
+                    label: 'Household Smartphone Ownership',
+                    data: [36.2, 63.8],
+                    backgroundColor: [
+                        '#0079F2',
+                        '#D1EFFF'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            };
+
+            new Chart(document.getElementById('smartphoneDonutChart'), {
+                type: 'doughnut',
+                data: smartphoneData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: tooltipCallback
+                        }
+                    }
+                }
+            });
+
+            const literacyData = {
+                labels: ['Urban Computer Literacy', 'Rural Computer Literacy'].map(wrapLabels),
+                datasets: [{
+                    label: 'Computer Literacy (%)',
+                    data: [27.5, 6.6],
+                    backgroundColor: [
+                        '#0079F2',
+                        '#8BCBFF'
+                    ],
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.6
+                }]
+            };
+
+            new Chart(document.getElementById('literacyBarChart'), {
+                type: 'bar',
+                data: literacyData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 30
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: tooltipCallback
+                        }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
